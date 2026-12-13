@@ -686,7 +686,7 @@ strong {
 }
 
 .BgImage {
-  background-image: url('../video/bottles.jpg');
+  background-image: url('../video/bottles.jpg'), linear-gradient(135deg, #2b2b2b, #000000);
   background-repeat: no-repeat;
   background-size: cover;
   background-attachment: fixed;
@@ -874,3 +874,45 @@ strong {
   }
 }
 
+
+
+/*---------------------------------------
+  POLISH (Dec 2026): same colours and layout,
+  cleaner details
+-----------------------------------------*/
+img { max-width: 100%; height: auto; }
+
+/* Soft panel shown where a photo is missing */
+.img-placeholder {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #fdf1d8, #fbe3b0);
+  color: var(--secondary-color);
+  font-size: 40px;
+}
+.img-placeholder.carousel-image { aspect-ratio: auto; min-height: 420px; height: 100%; }
+.menu-thumb, .news-thumb { overflow: hidden; }
+
+/* Keep long wine names from running under the price bubble */
+.menu-info h4 { flex: 1 1 auto; min-width: 0; }
+.price-tag { flex: 0 0 auto; }
+
+/* The parallax band is fixed on desktop only; phones do not support it well */
+@media (max-width: 991px) {
+  .BgImage { background-attachment: scroll; height: 320px; }
+}
+
+/* Visible focus ring for keyboard users */
+a:focus-visible, button:focus-visible, .form-control:focus {
+  outline: 3px solid rgba(244, 71, 73, 0.35);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+@media (max-width: 575px) {
+  .section-padding { padding-top: 56px; padding-bottom: 56px; }
+  .img-placeholder.carousel-image { min-height: 260px; }
+}
